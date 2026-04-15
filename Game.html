@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="assets/img/AngelMoroni.webp" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Scripture Generator Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #bd5d3a;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            color: #ffffff;
+        }
+        select, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+        #scripture {
+            margin-top: 30px;
+            font-size: 18px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📖 Scripture Generator Game</h1>
+    <p>Select what you need:</p>
+
+    <select id="category" aria-label="Scripture category">
+        <option value="faith">Faith</option>
+        <option value="hope">Hope</option>
+        <option value="charity">Charity</option>
+        <option value="repentance">Repentance</option>
+        <option value="strength">Strength</option>
+    </select>
+
+    <br />
+    <button id="generateBtn">Generate Scripture</button>
+
+    <div id="scripture" role="status" aria-live="polite">Your scripture will appear here.</div>
+
+    <script>
+        const scriptures = {
+            faith: [
+                "Ether 12:6 - Faith is things which are hoped for and not seen.",
+                "Alma 32:21 - Faith is not to have a perfect knowledge of things.",
+                "2 Nephi 25:23 - It is by grace that we are saved, after all we can do."
+            ],
+            hope: [
+                "Moroni 7:41 - Ye may have hope through the atonement of Christ.",
+                "Ether 12:4 - Whoso believeth in God might with surety hope for a better world.",
+                "2 Nephi 31:20 - Press forward with a perfect brightness of hope."
+            ],
+            charity: [
+                "Moroni 7:45 - Charity is the pure love of Christ.",
+                "Moroni 7:47 - Charity is the greatest of all.",
+                "Ether 12:34 - Charity bringeth us unto Christ."
+            ],
+            repentance: [
+                "Alma 34:32 - This life is the time to prepare to meet God.",
+                "Helaman 5:11 - Remember, remember that it is upon the rock of our Redeemer.",
+                "Mosiah 26:30 - As often as my people repent will I forgive them."
+            ],
+            strength: [
+                "Philippians 4:13 - I can do all things through Christ.",
+                "Alma 26:12 - In his strength I can do all things.",
+                "Mosiah 24:14 - I will ease the burdens which are put upon your shoulders."
+            ]
+        };
+
+        function generateScripture() {
+            const category = document.getElementById("category").value;
+            const list = scriptures[category] || [];
+            const randomIndex = Math.floor(Math.random() * list.length);
+            const output = list.length ? list[randomIndex] : "No scriptures available.";
+            document.getElementById("scripture").innerText = output;
+        }
+
+        document.getElementById("generateBtn").addEventListener("click", generateScripture);
+        document.getElementById("category").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") generateScripture();
+        });
+    </script>
+<br>
+<br>
+<br>
+    <a href="index.html">Back To Home</a>
+    <br>
+    <br>
+        <a href="Scratch.html">Back To Faith</a>
+
+</body>
+</html>
